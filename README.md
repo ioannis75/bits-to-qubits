@@ -16,3 +16,13 @@
 Πρόκειται για εκπαιδευτική προσομοίωση που δεν συνδέεται με πραγματική συσκευή. Οι παράμετροι θορύβου είναι ενδεικτικές και έχουν επιλεγεί ώστε να αναπαράγονται οι πιστότητες που δίνει ο κατασκευαστής για τους αλγορίθμους Deutsch και Grover.
 
 *English:* Companion material for the invited talk "From Bits to Qubits: Real Experiments and Algorithms on a Nuclear Magnetic Resonance Quantum Processor". It contains a 90-second animated introduction linking hospital MRI and the step from bits to qubits to quantum computing, an animated NMR simulation and a two-qubit quantum circuit composer that runs circuits on a simulated SpinQ Gemini Mini / Mini Pro, with tomography, NMR spectra and pulse sequences. It is an educational simulation and is not connected to real hardware.
+
+## Άδεια χρήσης
+
+© 2026 Ιωάννης Θεοδώνης (ΣΕΜΦΕ, ΕΜΠ).
+
+- **Κώδικας** (`index.html`, η προσομοίωση): [MIT](LICENSE).
+- **Περιεχόμενο** (κείμενα, εικόνες, οδηγίες): [CC BY 4.0](LICENSE-CONTENT).
+- **Εξαιρείται** το αρχείο πρακτικών `Theodonis_EEF2026_Praktika_final.pdf`, που διέπεται από τους όρους δημοσίευσης των πρακτικών του συνεδρίου της ΕΕΦ.
+
+Το αποθετήριο δηλώνεται ως προϋπάρχον υλικό (background) του ΕΜΠ στο έργο Erasmus+ QUANTUM-LEAP (2026-1-PL01-KA220-HED-000464860).

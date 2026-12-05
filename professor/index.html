@@ -79,7 +79,20 @@
   (function () {
     var go = document.getElementById("go");
     var note = document.getElementById("note");
+    var base = EL_PROFESSOR_URL.replace(/\/+$/, "");
     go.href = EL_PROFESSOR_URL;
+
+    // Μετρητής. Χτυπάει μια διεύθυνση στον ΔΙΚΟ ΣΟΥ portal, οπότε η επίσκεψη
+    // γράφεται στο access log του — χωρίς τρίτη υπηρεσία, χωρίς cookies,
+    // χωρίς τίποτα προσωπικό. Ο server θα απαντήσει 404 και δεν πειράζει:
+    // μετράς τις γραμμές "/__qr" στο log. Το ref λέει αν ήρθαν από σκανάρισμα
+    // του QR (κενό) ή από σύνδεσμο σε κάποια σελίδα.
+    try {
+      var ref = document.referrer ? new URL(document.referrer).hostname : "qr";
+      fetch(base + "/__qr?ref=" + encodeURIComponent(ref) + "&t=" + Date.now(), {
+        mode: "no-cors", keepalive: true, cache: "no-store"
+      }).catch(function () {});
+    } catch (e) {}
 
     // Αν ο χρήστης δεν πατήσει τίποτα, πάμε μόνοι μας μετά από 1,2 δευτ.
     // Αρκετά ώστε να προλάβει να δει το δεύτερο κουμπί αν η σήραγγα είναι κάτω.

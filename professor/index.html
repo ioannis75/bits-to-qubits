@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Professor — Εργαστήριο Κβαντικών Υπολογιστών και Τεχνολογιών, ΣΕΜΦΕ ΕΜΠ</title>
+
+<!-- ======================================================================
+     ΤΟ ΜΟΝΟ ΠΟΥ ΑΛΛΑΖΕΙΣ ΕΙΝΑΙ Η ΕΠΟΜΕΝΗ ΓΡΑΜΜΗ.
+     Κάθε φορά που επανεκκινεί το PC του εργαστηρίου, το cloudflare tunnel
+     δίνει νέα διεύθυνση και σου έρχεται με email. Βάλ' την εδώ και κάνε
+     commit. Το QR δεν αλλάζει ποτέ.
+     ====================================================================== -->
+<script>
+  var EL_PROFESSOR_URL = "https://generates-violin-olympus-clear.trycloudflare.com";
+</script>
+
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #0b1b3a;
+    --muted: #5a6478;
+    --line: #e3e7ef;
+    --accent: #1c4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --card: #161b22; --ink: #e9edf5;
+      --muted: #9aa5b8; --line: #2a3140; --accent: #7aa2ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1117; --card: #161b22; --ink: #e9edf5;
+    --muted: #9aa5b8; --line: #2a3140; --accent: #7aa2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 16px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    max-width: 440px; width: 100%; padding: 32px 24px; text-align: center;
+  }
+  h1 { font-size: 1.45rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 24px; }
+  .btn {
+    display: block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 14px 20px; border-radius: 10px; font-weight: 600; font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .note { color: var(--muted); font-size: 0.85rem; margin-top: 20px; }
+  .lab { color: var(--muted); font-size: 0.8rem; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>El Professor</h1>
+    <p class="sub">Κβαντικός υπολογιστής NMR δύο qubit — ρωτήστε τι μπορούμε να κάνουμε με δύο qubits.</p>
+
+    <a class="btn" id="go" href="#">Άνοιγμα El Professor</a>
+    <a class="btn secondary" href="https://ioannis75.github.io/bits-to-qubits/">Προσομοίωση: Από τα bits στα qubits</a>
+
+    <p class="note" id="note">Ανακατεύθυνση σε λίγο…</p>
+
+    <p class="lab">
+      Εργαστήριο Κβαντικών Υπολογιστών και Τεχνολογιών<br>
+      ΣΕΜΦΕ, Εθνικό Μετσόβιο Πολυτεχνείο
+    </p>
+  </div>
+
+<script>
+  (function () {
+    var go = document.getElementById("go");
+    var note = document.getElementById("note");
+    go.href = EL_PROFESSOR_URL;
+
+    // Αν ο χρήστης δεν πατήσει τίποτα, πάμε μόνοι μας μετά από 1,2 δευτ.
+    // Αρκετά ώστε να προλάβει να δει το δεύτερο κουμπί αν η σήραγγα είναι κάτω.
+    setTimeout(function () {
+      note.textContent = "Αν δεν άνοιξε, πατήστε «Άνοιγμα El Professor».";
+      window.location.replace(EL_PROFESSOR_URL);
+    }, 1200);
+  })();
+</script>
+</body>
+</html>
